@@ -7,6 +7,7 @@ import type {
   IUUIDProvider,
   IEncryptionProvider,
   IValidationProvider,
+  IRateLimitStore,
 } from '../providers/interfaces';
 import type { RateLimitContext } from '../types/common';
 
@@ -38,8 +39,13 @@ export interface ShieldProtectionConfig {
   rateLimit: {
     windowMs: number;
     maxRequests: number;
+    bucketSize?: number | undefined;
+    refillRate?: number | undefined;
     keyStrategy: 'ip' | 'principalId' | 'custom';
-    keyExtractor?: (context: RateLimitContext) => string;
+    keyExtractor?: ((context: RateLimitContext) => string) | undefined;
+    includeEndpoint?: boolean | undefined;
+    bypassPrincipalIds?: string[] | undefined;
+    tiers?: Record<string, { windowMs?: number; maxRequests?: number; bucketSize?: number; refillRate?: number }> | undefined;
   };
 }
 
@@ -60,6 +66,7 @@ export interface ShieldProvidersConfig {
   uuidProvider?: IUUIDProvider;
   encryptionProvider?: IEncryptionProvider;
   validationProvider?: IValidationProvider;
+  rateLimitStore?: IRateLimitStore;
 }
 
 export interface ShieldConfig {

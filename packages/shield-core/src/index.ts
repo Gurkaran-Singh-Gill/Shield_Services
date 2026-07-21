@@ -25,6 +25,7 @@ export type { IClockProvider } from './providers/interfaces/clock-provider.inter
 export type { IUUIDProvider } from './providers/interfaces/uuid-provider.interface';
 export type { IEncryptionProvider, EncryptedPayload } from './providers/interfaces/encryption-provider.interface';
 export type { IValidationProvider, ValidationResult, ValidationFieldError } from './providers/interfaces/validation-provider.interface';
+export type { IRateLimitStore, TokenBucketConfig, RateLimitResult } from './providers/interfaces/rate-limit-store.interface';
 
 // Service interfaces
 export type { IAuthService } from './services/auth/auth.service.interface';
@@ -36,4 +37,6 @@ export type { IAuditService, AuditEvent, AuditEventType } from './services/audit
 
 // Default providers (for replacement/extension)
 export { InMemoryTokenStore } from './providers/defaults/in-memory-token-store';
+export { InMemoryRateLimitStore } from './providers/defaults/in-memory-rate-limit-store';
 export { ConsoleLogger } from './providers/defaults/console-logger';
+

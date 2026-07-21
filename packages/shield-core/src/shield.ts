@@ -47,12 +47,14 @@ export class Shield {
     const encryptionProvider = config.providers?.encryptionProvider ?? new NodeEncryptionProvider(withDefaults.crypto);
     const validationProvider = config.providers?.validationProvider ?? new ZodValidationProvider();
 
+    const rateLimitStore    = config.providers?.rateLimitStore;
+
     const auditService      = new AuditService(logger);
     const authService       = new AuthService(tokenProvider, tokenStore, passwordHasher, uuid, auditService, withDefaults.auth);
     const accessService     = new AccessService(auditService);
     const cryptoService     = new CryptoService(encryptionProvider, auditService);
     const validationService = new ValidationService(validationProvider, auditService);
-    const protectionService = new ProtectionService(withDefaults.protection, clock, auditService);
+    const protectionService = new ProtectionService(withDefaults.protection, clock, auditService, rateLimitStore);
 
     this.auth       = authService;
     this.access     = accessService;
