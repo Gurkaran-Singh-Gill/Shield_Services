@@ -18,13 +18,16 @@ export class JwtTokenProvider implements ITokenProvider {
         roles: principal.roles,
         ...(principal.claims ? { claims: principal.claims } : {}),
       };
+      const issuer = options.issuer ?? this.config.issuer;
+      const audience = options.audience ?? this.config.audience;
+
       jwt.sign(
         payload,
         this.config.secret,
         {
           expiresIn: options.expiresInSeconds,
-          issuer: options.issuer ?? this.config.issuer,
-          audience: options.audience ?? this.config.audience,
+          ...(issuer ? { issuer } : {}),
+          ...(audience ? { audience } : {}),
           ...(options.tokenId ? { jwtid: options.tokenId } : {}),
         },
         (err, token) => {
@@ -43,8 +46,8 @@ export class JwtTokenProvider implements ITokenProvider {
         token,
         this.config.secret,
         {
-          issuer: this.config.issuer,
-          audience: this.config.audience,
+          ...(this.config.issuer ? { issuer: this.config.issuer } : {}),
+          ...(this.config.audience ? { audience: this.config.audience } : {}),
           clockTolerance: this.clock.skewToleranceSeconds(),
         },
         (err, decoded) => {

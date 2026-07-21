@@ -8,3 +8,5 @@ coverage/
 .DS_Store
 graphify-out/
 shield_builders_reference.md
+*.db
+*.db-journal
